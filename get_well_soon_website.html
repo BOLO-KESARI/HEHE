@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<title>A Little Sunshine for You 🌼</title>
+<style>
+:root{--ink:#59465e;--pink:#ff8fb1;--coral:#ffad9c;--yellow:#ffe58b;--lilac:#c9b8ff;--mint:#b9ead8;--cream:#fffaf1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(135deg,#fff1f5 0%,#fff8e8 48%,#f0edff 100%);overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.6}
+.hero:before{width:260px;height:260px;background:#ffd5e2;top:7%;left:-90px}
+.hero:after{width:310px;height:310px;background:#d9d0ff;bottom:0;right:-120px}
+.floaty{position:absolute;font-size:clamp(22px,4vw,38px);animation:drift 5s ease-in-out infinite;pointer-events:none}
+.f1{top:12%;left:12%}.f2{top:20%;right:12%;animation-delay:-2s}.f3{bottom:15%;left:17%;animation-delay:-1s}.f4{bottom:12%;right:15%;animation-delay:-3s}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.hero-card{width:min(680px,100%);text-align:center;background:#ffffffc9;border:2px solid #fff;box-shadow:0 22px 70px #b99bbd35;border-radius:34px;padding:clamp(28px,6vw,60px) clamp(20px,5vw,48px);backdrop-filter:blur(12px)}
+.sun{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff1a8,#ffc96b);font-size:56px;box-shadow:0 0 0 12px #ffe7a54d,0 0 0 24px #ffe7a526;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(5deg)}}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b06c91;font-weight:800}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:12px 0;color:#855b89;letter-spacing:-.045em}
+h1 span{color:#f17f9f}
+.lead{font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.7;max-width:490px;margin:0 auto 25px;color:#76677a}
+.btn{border:0;border-radius:999px;padding:14px 23px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 20px #e99ab34a}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #e99ab366}
+.btn:focus-visible{outline:3px solid #7458a6;outline-offset:4px}
+.primary{background:linear-gradient(100deg,#ff8fb1,#ffae9c);color:white}
+.soft{background:#fff;color:#8a668d;border:1px solid #f4d8e4;box-shadow:none}
+main{max-width:980px;margin:auto;padding:20px 18px 80px}
+section{margin:38px 0;scroll-margin-top:20px}
+.section-head{text-align:center;margin-bottom:20px}
+.section-head .eyebrow{margin-bottom:7px}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0;color:#855b89}
+.note{background:#fffdf9;border:2px dashed #f4b7c8;border-radius:28px;padding:clamp(23px,5vw,42px);max-width:760px;margin:auto;box-shadow:0 14px 35px #a8869b18;position:relative}
+.note:before{content:"✿";position:absolute;top:-20px;left:24px;font-size:35px;color:#f49bb5;background:#fff1f5;padding:0 8px}
+.note p{font-size:1.08rem;line-height:1.9;margin:0 0 14px}
+.signature{font-weight:800;color:#e47c9e;text-align:right;margin-top:22px!important}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 12px 28px #927ca51a;transition:transform .25s}
+.tile:hover{transform:translateY(-6px) rotate(-1deg)}
+.tile .emoji{font-size:42px;display:block;margin-bottom:10px}
+.tile h3{margin:4px 0 8px;color:#946b9a}
+.tile p{margin:0;line-height:1.6;color:#776b7b;font-size:.95rem}
+.bouquet-wrap{text-align:center;background:linear-gradient(135deg,#fff3d7,#ffeaf1,#f1edff);border-radius:30px;padding:28px 16px}
+.bouquet{font-size:clamp(48px,10vw,82px);letter-spacing:5px;display:inline-block;animation:sway 3s ease-in-out infinite;filter:drop-shadow(0 8px 5px #b78b8b25)}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.bouquet-wrap p{max-width:520px;margin:12px auto 0;line-height:1.7}
+.surprise{max-width:650px;margin:auto;text-align:center}
+.envelope-button{background:none;border:0;cursor:pointer;font-size:clamp(85px,18vw,135px);filter:drop-shadow(0 12px 10px #9c779b30);transition:transform .2s}
+.envelope-button:hover{transform:translateY(-7px) rotate(-4deg)}
+.reveal{display:none;margin:8px auto 0;background:white;border-radius:25px;padding:25px;box-shadow:0 12px 30px #9c779b20;line-height:1.8;max-width:560px;animation:pop .45s ease both}
+.reveal.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.compliment{min-height:82px;display:grid;place-items:center;text-align:center;background:#fff;border-radius:22px;padding:20px;margin:18px auto;max-width:600px;box-shadow:0 10px 25px #9c779b15;font-size:1.1rem;line-height:1.6}
+footer{text-align:center;padding:28px 15px 50px;color:#8b7b8e;font-size:.9rem}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;background:#fff;border:1px solid #f3d6e2;color:#805f88;border-radius:999px;padding:11px 15px;box-shadow:0 8px 24px #8b6d8d26;cursor:pointer;font-weight:750}
+.music[aria-pressed="true"]{background:#855b89;color:#fff}
+.confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall 2.8s linear forwards;font-size:22px}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.hidden{display:none!important}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.tile{display:flex;align-items:center;text-align:left;gap:15px;padding:17px}.tile .emoji{margin:0;font-size:38px}.hero-card{border-radius:27px}.floaty{opacity:.7}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero" id="top">
+  <span class="floaty f1">🌼</span><span class="floaty f2">💗</span><span class="floaty f3">🦋</span><span class="floaty f4">✨</span>
+  <div class="hero-card">
+    <div class="sun" aria-hidden="true">☀️</div>
+    <div class="eyebrow">A tiny bundle of sunshine</div>
+    <h1>Hey there,<br><span>feel better soon!</span></h1>
+    <p class="lead">I made a little corner of the internet just to send you some smiles, sunshine and a whole lot of good wishes. 💛</p>
+    <button class="btn primary" id="openBtn">Open your little surprise ✨</button>
+  </div>
+</div>
+
+<main id="content" class="hidden">
+  <section>
+    <div class="section-head"><div class="eyebrow">A little note for you</div><h2>Just a reminder 💌</h2></div>
+    <article class="note">
+      <p>Hey you,</p>
+      <p>I hope today is a little gentler on you. Please take your time, get plenty of rest, and don't worry about having to do everything right now.</p>
+      <p>You deserve calm moments, cozy blankets, your favourite little comforts, and lots of reasons to smile. Sending you the biggest virtual hug and wishing you a smooth, speedy recovery.</p>
+      <p>And remember: there's no rush to reply. Just focus on feeling better. 🌷</p>
+      <p class="signature">Take good care of yourself ♡</p>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="eyebrow">Tiny reminders</div><h2>Your only missions today 🌈</h2></div>
+    <div class="grid">
+      <article class="tile"><span class="emoji">🛌</span><div><h3>Rest lots</h3><p>It's okay to pause and let yourself recharge.</p></div></article>
+      <article class="tile"><span class="emoji">🥤</span><div><h3>Stay comfy</h3><p>Keep your water nearby and follow your care routine.</p></div></article>
+      <article class="tile"><span class="emoji">🍓</span><div><h3>Find a small joy</h3><p>A favourite show, a tasty treat, or a silly little video.</p></div></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="eyebrow">A virtual delivery</div><h2>Flowers, just for you 🌸</h2></div>
+    <div class="bouquet-wrap">
+      <div class="bouquet" aria-label="A bouquet of flowers">🌷🌼🌸🌻</div>
+      <p>These flowers don't need watering, won't make you sneeze (hopefully!), and come with unlimited good wishes.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="eyebrow">A pocket-sized pick-me-up</div><h2>A little smile generator 😊</h2></div>
+    <div class="compliment" id="compliment" aria-live="polite">Psst… the world is a little brighter with your smile in it. 💛</div>
+    <div style="text-align:center"><button class="btn soft" id="smileBtn">Another little smile ✨</button></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="eyebrow">One last surprise</div><h2>There's a note for you! 💝</h2></div>
+    <div class="surprise">
+      <button class="envelope-button" id="envelope" aria-label="Open the surprise note">💌</button>
+      <p>Tap the envelope to open it</p>
+      <div class="reveal" id="reveal" aria-live="polite">
+        <div style="font-size:36px">🌞💗🌷</div>
+        <strong>Here's your little reminder:</strong><br>
+        You don't have to be cheerful every minute. Take it one moment at a time. I’m sending you warm thoughts today and hoping you feel more like yourself very soon.
+        <div style="font-size:1.4rem;margin-top:10px">Get well soon! ♡</div>
+      </div>
+    </div>
+  </section>
+  <div style="text-align:center;margin:38px 0 10px"><button class="btn primary" id="confettiBtn">Send me some sunshine! 🎉</button></div>
+</main>
+<footer>Made with a little extra care, just to brighten your day. 🌼</footer>
+<button class="music" id="musicBtn" aria-pressed="false" title="Toggle gentle instrumental tones">♫ Play little tune</button>
+
+<script>
+const openBtn=document.getElementById('openBtn');
+const content=document.getElementById('content');
+openBtn.addEventListener('click',()=>{
+  content.classList.remove('hidden');
+  content.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  burst(18);
+});
+const lines=[
+  "A gentle reminder: you are doing better than you think. 🌷",
+  "May your rest be deep and your recovery be smooth. 💛",
+  "Today’s forecast: extra comfort with a chance of smiles. ☀️",
+  "Even the brightest flowers need a little time to bloom. 🌼",
+  "Sending a pocketful of happy thoughts your way. 🦋",
+  "No pressure, no rush. Just take good care of yourself. 💗"
+];
+let last=-1;
+document.getElementById('smileBtn').addEventListener('click',()=>{
+  let n;do{n=Math.floor(Math.random()*lines.length)}while(n===last);last=n;
+  const el=document.getElementById('compliment');el.textContent=lines[n];
+  el.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350});
+});
+document.getElementById('envelope').addEventListener('click',()=>{
+  const r=document.getElementById('reveal');r.classList.toggle('show');
+  document.getElementById('envelope').textContent=r.classList.contains('show')?'💖':'💌';
+  if(r.classList.contains('show'))burst(12);
+});
+function burst(count){
+  const bits=['💗','🌸','✨','🌼','💛','🦋'];
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');s.className='confetti';s.textContent=bits[Math.floor(Math.random()*bits.length)];
+    s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.7+'s';
+    s.style.fontSize=(16+Math.random()*18)+'px';document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3600);
+  }
+}
+document.getElementById('confettiBtn').addEventListener('click',()=>burst(35));
+
+// Optional original gentle tones, generated locally in the browser (no audio file or external service).
+let audioCtx=null,oscillators=[],musicTimer=null,musicOn=false,step=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+function playNote(){
+  if(!audioCtx||!musicOn)return;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=notes[step%notes.length];
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.04);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.5);
+  step++;
+}
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+  if(!musicOn){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){musicBtn.textContent='Audio unavailable';return;}
+    audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')await audioCtx.resume();
+    musicOn=true;playNote();musicTimer=setInterval(playNote,560);
+    musicBtn.textContent='♫ Pause little tune';musicBtn.setAttribute('aria-pressed','true');
+  }else{
+    musicOn=false;clearInterval(musicTimer);musicBtn.textContent='♫ Play little tune';musicBtn.setAttribute('aria-pressed','false');
+  }
+});
+</script>
+</body>
+</html>
